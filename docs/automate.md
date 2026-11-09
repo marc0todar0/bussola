@@ -23,7 +23,7 @@ Tested on a Pixel 8a (Android 17, Automate 1.53): the app list (two apps ticked,
 3. Clear your bank notifications from the status bar. Otherwise the flow sends them all when it starts.
 4. Tap **Start** and grant the privileges it asks for. *Access notifications* opens Android's settings: allow Automate there.
 5. **Tick your bank apps.** A notification *Bussola: your bank and payment apps* appears: tap it, tick your banking and payment apps in the list (only the apps you installed are shown) and tap **OK**. A toast shows the apps you chose, e.g. *Bussola: PayPal, Revolut*. Your choice is kept when the flow stops, restarts or the phone reboots.
-6. **Automate → Settings → Run on system startup**: on, so the flow comes back after a reboot.
+6. **Automate → Settings → Run on system startup** (in the *Safety* section, below the SMS and MMS limits): on, so the flow comes back after a reboot. It resumes the flows that were running when the phone shut down. Without it, Automate does not restart the flow after a reboot until you open the app, and nothing is sent in the meantime. With it on, the flow starts at the first unlock after the reboot (Android lets no app run before that).
 7. **Android Settings → Apps → Automate → Battery → Unrestricted**, so it is not stopped in the background.
 
 To see the apps you chose, open the flow in Automate: every start writes them in its **Log**, e.g. `Bussola apps: PayPal, Revolut`. To change them, edit any block and save: Automate forgets the choice when a flow is changed, and the list comes back at the next start. In the inbox, each draft's source is the app's name, e.g. *Revolut*.
@@ -115,5 +115,6 @@ If your domain points to a home address (`192.168.x.x`), the phone can't reach i
 
 ## Tips
 
+- **Bank notifications stay in the status bar and nothing arrives:** the flow is not running. Usually the phone rebooted, or Automate was updated, with *Run on system startup* off (Install, step 6). Open Automate and start the flow. A flow stopped for low memory is restarted by Android on its own.
 - On **Android 15+**, if notifications arrive empty, turn off *Enhanced notifications*.
 - [MacroDroid](macrodroid.md) works too. Any other automation app also works, as long as each send keeps its own variables. The request is in [Inbox API](inbox-api.md): `POST /api/inbox`, `text/plain` body, `X-Bussola-Source` and `X-Bussola-Notification-Id` headers.

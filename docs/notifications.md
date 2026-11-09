@@ -40,6 +40,8 @@ A token can only add drafts to the wallet you had open and read the names of its
 2. Download [Bussola_inbox.flo](https://github.com/marc0todar0/bussola/raw/main/docs/automate/Bussola_inbox.flo) on the phone and import it (Automate menu → **Import**; untick *Logging*).
 3. In the flowchart, set your address (block 2) and your token (block 3).
 4. Start the flow, allow *notification access*, and tick your bank apps in the list it shows. A toast and the flow's log show the apps you chose.
+5. **Automate → Settings → Run on system startup** (in the *Safety* section): on. Without it the flow stays stopped after a reboot until you open Automate, and your bank notifications pile up unsent.
+6. **Android Settings → Apps → Automate → Battery → Unrestricted**.
 
 <p>
   <img src="screenshots/automate-flowchart.png" width="200" alt="Automate flowchart: Flow beginning, then block 2 setting url and block 3 setting token, both still holding the placeholders">
